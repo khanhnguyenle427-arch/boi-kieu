@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÓI KIỀU – Một lời nhắn từ Truyện Kiều</title>
+  <meta name="description" content="Trải nghiệm Bói Kiều truyền thống kết hợp triết lý nhân sinh, phân tích tâm lý sâu sắc và thi pháp Nguyễn Du.">
+  
+  <!-- Google Fonts: Charm (Thư pháp), Playfair Display (Tiêu đề), Be Vietnam Pro (Nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- html2canvas for downloading postcard image -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-pattern-overlay"></div>
+  <div class="bg-dong-son"></div>
+
+  <!-- MÀN HÌNH CHÀO (WELCOME SCREEN) -->
+  <div id="welcome-screen" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-greeting">Nhóm 6 kính chào cô và các bạn!</div>
+      <div class="stamp-seal">Truyện Kiều</div>
+      <h1 class="welcome-title">BÓI KIỀU</h1>
+      <p class="welcome-subtitle">"Một lời nhắn từ hơn ba trăm năm trước."</p>
+      
+      <div class="welcome-divider"></div>
+      
+      <p class="welcome-intro-text">
+        "Trước mỗi ngã rẽ của cuộc đời, người xưa thường mở Truyện Kiều để tìm một lời nhắn gửi. Hôm nay, hãy dành một chút tĩnh lặng và thử lắng nghe xem Nguyễn Du sẽ nói gì với bạn."
+      </p>
+
+      <button id="start-app-btn" class="btn-primary" onclick="enterMainApp()">
+        <span class="btn-text"><i class="fa-solid fa-fan"></i> Bắt đầu trải nghiệm</span>
+      </button>
+
+      <div class="auto-redirect-note">Tự động chuyển tiếp sau <span id="countdown-timer">3</span> giây...</div>
+    </div>
+  </div>
+
+  <!-- GIAO DIỆN CHÍNH (MAIN WRAPPER) -->
+  <div id="app" class="main-wrapper hidden">
+    <!-- Header Component -->
+    <header class="site-header">
+      <div class="cloud-motif header-cloud-left">
+        <svg viewBox="0 0 100 40" class="cloud-svg">
+          <path d="M10,30 Q20,10 40,20 Q60,5 80,25 Q95,20 90,35 Q50,45 10,30 Z" fill="currentColor" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="header-content">
+        <div class="group-tag">Nhóm 6 • Bói Kiều Văn Học</div>
+        <h1 class="main-title">BÓI KIỀU</h1>
+        <p class="sub-title">"Một lời nhắn từ hơn ba trăm năm trước."</p>
+      </div>
+      <div class="cloud-motif header-cloud-right">
+        <svg viewBox="0 0 100 40" class="cloud-svg flip-x">
+          <path d="M10,30 Q20,10 40,20 Q60,5 80,25 Q95,20 90,35 Q50,45 10,30 Z" fill="currentColor" opacity="0.3"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="content-container">
+      <!-- Section 1: Ritual & Input -->
+      <section id="ritual-section" class="card-box ritual-card">
+        <div class="lotus-corner top-left"></div>
+        <div class="lotus-corner top-right"></div>
+        <div class="lotus-corner bottom-left"></div>
+        <div class="lotus-corner bottom-right"></div>
+
+        <div class="ritual-intro">
+          <div class="lotus-icon">🪷</div>
+          <h2>Nghi thức Tâm An</h2>
+          <p class="ritual-desc">
+            Trong văn hóa xưa, người ta tìm đến Kiều không phải để xem bói toán hay tin vào số phận an an bài, 
+            mà để soi chiếu nội tâm qua nét bút tri âm của đại thi hào Nguyễn Du. Hãy lắng lòng mình lại...
+          </p>
+        </div>
+
+        <form id="ritual-form" onsubmit="event.preventDefault(); triggerDivination();">
+          <div class="input-group">
+            <label for="reflection-input" class="input-label">
+              <i class="fa-solid fa-feather-pointed"></i> Hãy nghĩ về điều bạn đang băn khoăn...
+            </label>
+            <textarea 
+              id="reflection-input" 
+              class="reflection-textarea" 
+              placeholder="Nhập băn khoăn của bạn (không bắt buộc). Tâm trí hướng về điều gì, lời đáp từ Kiều sẽ chiếu rọi điều đó..."
+              rows="3"
+            ></textarea>
+            <span class="input-hint">Dữ liệu hoàn toàn bảo mật, chạy 100% trên trình duyệt của bạn.</span>
+          </div>
+
+          <div class="action-btn-wrapper">
+            <button type="submit" id="divine-btn" class="btn-primary">
+              <span class="btn-text"><i class="fa-solid fa-scroll"></i> Xin một quẻ Kiều</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Section 2: Loading / Unfolding Ink Animation -->
+      <section id="loading-section" class="loading-box hidden">
+        <div class="scroll-unfold-container">
+          <div class="scroll-handle left"></div>
+          <div class="scroll-paper">
+            <div class="ink-blob"></div>
+            <div class="ink-spread-ring"></div>
+            <p class="loading-text">Đang gieo quẻ...</p>
+            <p class="loading-subtext">Giấy dó mở ra, mực tàu nảy nét...</p>
+          </div>
+          <div class="scroll-handle right"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Oracle Result Section -->
+      <section id="result-section" class="result-card hidden">
+        <div class="paper-texture"></div>
+        <div class="gold-frame-border"></div>
+
+        <!-- Result Header / Poem Display -->
+        <div class="poem-highlight-box">
+          <div class="stamp-mark">Bản Kiều Nguyên Văn</div>
+          <div id="poem-text" class="poem-text-content">
+            <!-- Poem lines inserted via JS -->
+          </div>
+          <div class="poem-meta">
+            <span class="location-badge"><i class="fa-solid fa-bookmark"></i> Vị trí: <strong id="poem-location">---</strong></span>
+          </div>
+        </div>
+
+        <!-- Section Dividers -->
+        <div class="section-divider">
+          <span class="divider-line"></span>
+          <span class="divider-icon">📜 LUẬN GIẢI VĂN HỌC & TÂM LÝ</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <!-- Detailed Breakdown Grid -->
+        <div class="breakdown-grid">
+          <!-- 1. Ngữ cảnh gốc -->
+          <article class="info-block context-block">
+            <div class="block-header">
+              <i class="fa-solid fa-book-open-reader"></i>
+              <h3>1. Ngữ cảnh gốc trong Truyện Kiều</h3>
+            </div>
+            <p id="result-context" class="block-body">---</p>
+          </article>
+
+          <!-- 2. Ý nghĩa biểu tượng -->
+          <article class="info-block symbol-block">
+            <div class="block-header">
+              <i class="fa-solid fa-moon"></i>
+              <h3>2. Ý nghĩa biểu tượng thi pháp</h3>
+            </div>
+            <p id="result-symbolism" class="block-body">---</p>
+          </article>
+
+          <!-- 3. Trạng thái tâm lý & Luận giải hiện tại -->
+          <article class="info-block interpretation-block full-width">
+            <div class="block-header">
+              <i class="fa-solid fa-brain"></i>
+              <h3>3. Trạng thái tâm lý & Luận giải hiện tại</h3>
+            </div>
+            <div class="psych-state-badge" id="result-psych-state">---</div>
+            <p id="result-interpretation" class="block-body highlight-interpretation">---</p>
+          </article>
+
+          <!-- 4 & 5. Ưu điểm & Cẩn trọng -->
+          <div class="two-col-wrapper full-width">
+            <article class="info-block strength-block">
+              <div class="block-header green-header">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>4. Năng lượng & Điểm mạnh</h3>
+              </div>
+              <ul id="result-strengths" class="trait-list positive-list">
+                <!-- Items inserted via JS -->
+              </ul>
+            </article>
+
+            <article class="info-block caution-block">
+              <div class="block-header amber-header">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>5. Cảnh báo & Điều cần cẩn trọng</h3>
+              </div>
+              <ul id="result-cautions" class="trait-list caution-list">
+                <!-- Items inserted via JS -->
+              </ul>
+            </article>
+          </div>
+
+          <!-- 6. Lời khuyên thực tế -->
+          <article class="info-block advice-block full-width">
+            <div class="block-header">
+              <i class="fa-solid fa-compass"></i>
+              <h3>6. Lời khuyên ứng xử cụ thể</h3>
+            </div>
+            <ul id="result-advice" class="advice-list">
+              <!-- Advice items inserted via JS -->
+            </ul>
+          </article>
+
+          <!-- 7. Hành động nên làm ngay -->
+          <article class="info-block action-block full-width">
+            <div class="block-header red-header">
+              <i class="fa-solid fa-bolt"></i>
+              <h3>7. Hành động cụ thể nên thực hiện ngay</h3>
+            </div>
+            <div id="result-actions" class="action-pills-wrapper">
+              <!-- Actions pills inserted via JS -->
+            </div>
+          </article>
+
+          <!-- 8. Câu truyền cảm hứng -->
+          <article class="info-block quote-block full-width">
+            <div class="quote-content-wrapper">
+              <i class="fa-solid fa-quote-left quote-icon-bg"></i>
+              <div class="quote-label">Truyền cảm hứng từ câu Kiều</div>
+              <blockquote id="result-quote" class="inspirational-quote">
+                "---"
+              </blockquote>
+            </div>
+          </article>
+        </div>
+
+        <!-- Buttons Toolbar -->
+        <div class="result-actions-bar">
+          <button id="re-divine-btn" class="btn-secondary" onclick="resetToRitual()">
+            <i class="fa-solid fa-rotate-right"></i> Bói lại
+          </button>
+          <button id="share-btn" class="btn-secondary" onclick="sharePoem()">
+            <i class="fa-solid fa-share-nodes"></i> Chia sẻ câu Kiều
+          </button>
+          <button id="save-postcard-btn" class="btn-primary-small" onclick="generatePostcard()">
+            <i class="fa-solid fa-image"></i> Lưu thành ảnh
+          </button>
+        </div>
+      </section>
+
+      <!-- Postcard Modal -->
+      <div id="postcard-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3><i class="fa-solid fa-stamp"></i> Thư Họa Postcard Bói Kiều</h3>
+            <button class="modal-close-btn" onclick="closePostcardModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div id="postcard-canvas-target" class="postcard-container">
+              <div class="postcard-inner">
+                <div class="postcard-header-mark">BÓI KIỀU</div>
+                <div class="postcard-sub">Một lời nhắn từ hơn ba trăm năm trước</div>
+                
+                <div class="postcard-lotus-ornament">🪷</div>
+
+                <div id="postcard-poem" class="postcard-poem-content">
+                  <!-- Poem injected here -->
+                </div>
+
+                <div id="postcard-location" class="postcard-location-badge">
+                  <!-- Location injected here -->
+                </div>
+
+                <div id="postcard-quote" class="postcard-quote-text">
+                  <!-- Inspiring quote injected here -->
+                </div>
+
+                <div class="postcard-footer">
+                  <span class="postcard-footer-seal">Nhóm 6 • Nguyễn Du • Đoạn Trường Tân Thanh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" onclick="closePostcardModal()">Đóng</button>
+            <button id="download-image-btn" class="btn-primary-small" onclick="downloadPostcardImage()">
+              <i class="fa-solid fa-download"></i> Tải ảnh xuống (.png)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="site-footer">
+      <p><strong>BÓI KIỀU</strong> • Sản phẩm nghiên cứu & sáng tạo văn học của <strong>Nhóm 6</strong></p>
+      <p class="disclaimer">Website tôn vinh giá trị nhân văn Truyện Kiều, tuyệt đối không cổ súy mê tín dị đoan. Chạy 100% trên trình duyệt.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App JavaScript Modules -->
+  <script src="data/truyenKieuDatabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
